@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- Fixed memory leak where `StylesCache.get_inner_outer` retained whole `StylesCache` objects (including all cached `Strip` instances) via `lru_cache` — up to 1024 instances were pinned permanently. Converting the method to a `@staticmethod` means the cache key is only the two `Color` arguments. https://github.com/Textualize/textual/issues/6665
+
 ## [8.2.8] - 2026-06-30
 
 ### Fixed
